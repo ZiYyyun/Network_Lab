@@ -2122,3 +2122,89 @@ svg [data-flip-id] {
   .chapter-nav-footer { grid-template-columns: 1fr; }
   .cp-footer { padding-left: 14px; }
 }
+
+
+/* ==========================================================================
+   6. Cisco Packet Tracer Workspace Visualizer & IOS CLI Output
+   ========================================================================== */
+.pt-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.pt-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pt-mode-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 10.5px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.pt-mode-pill.on {
+  background: var(--lime-soft);
+  color: var(--lime-ink);
+  border: 1px solid #84CC16;
+}
+
+.pt-mode-pill.sim {
+  background: var(--lavender-soft);
+  color: var(--lavender);
+  border: 1px solid var(--lavender-border);
+}
+
+.pt-topo-wrap {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow-card);
+}
+
+.pt-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.pt-cli-box {
+  background: #0B1120;
+  color: #E2E8F0;
+  border: 1px solid #1E293B;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.pt-cli-box .ios-prompt { color: #BEF264; font-weight: 700; }
+.pt-cli-box .ios-cmd { color: #7DD3FC; }
+.pt-cli-box .ios-ok { color: #34D399; font-weight: 700; }
+.pt-cli-box .ios-warn { color: #FBBF24; font-weight: 700; }
+.pt-cli-box .ios-err { color: #FB7185; font-weight: 700; }
+.pt-cli-box .ios-dim { color: #94A3B8; }

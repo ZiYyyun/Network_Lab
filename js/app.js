@@ -174,7 +174,7 @@
     state.sublabId = sl.id;
     var routeKey = ch.id + "/" + sl.id;
 
-    document.title = ch.title + " · " + sl.title + " · 计算机网络实验室";
+    document.title = ch.title + " · " + sl.title + " · Packet Tracer 实验室";
     renderRoadmap();
 
     var main = document.getElementById("lab-main");
@@ -197,7 +197,7 @@
       '<div class="stage-enter">' +
         '<section class="chapter-hero-banner">' +
           '<div class="hero-copy">' +
-            '<div class="hero-ch-no">第 ' + esc(ch.num) + " 章 · TCP/IP &amp; RFC LAB</div>" +
+            '<div class="hero-ch-no">第 ' + esc(ch.num) + " 章 · CISCO PACKET TRACER</div>" +
             '<h1 class="hero-ch-title">' + esc(ch.title) + "</h1>" +
             '<p class="hero-ch-motto">' + esc(ch.motto) + "</p>" +
           "</div>" +
@@ -305,7 +305,7 @@
       input.value = "";
       updateResults("");
       setTimeout(function () { input.focus(); }, 10);
-      DSL.emit("topAction", { tag: "⌨ 快速检索", mood: "think", html: "输入 <code>ARP</code>、<code>CIDR</code>、<code>三次握手</code> 或 <code>TLS</code> 回车秒跳~" });
+      DSL.emit("topAction", { tag: "⌨ 快速检索", mood: "think", html: "输入 <code>VLAN</code>、<code>Trunk</code>、<code>OSPF</code>、<code>DHCP</code> 或 <code>ACL</code> 回车秒跳~" });
     }
     function closeModal() { modal.hidden = true; }
     function updateResults(query) {
@@ -357,7 +357,7 @@
   }
 
   function resolveHash() {
-    var raw = (global.location.hash || "").replace(/^#/, "").trim() || "osi-stack/encap";
+    var raw = (global.location.hash || "").replace(/^#/, "").trim() || "pt-basics/cli-modes";
     var parts = raw.split("/");
     var ch = DSL.CHAPTERS.find(function (c) { return c.id === parts[0]; }) || DSL.CHAPTERS[0];
     var sl = ch.sublabs.find(function (s) { return s.id === parts[1]; }) || ch.sublabs[0];

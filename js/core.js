@@ -198,20 +198,28 @@
     }
   };
 
-  // Single-Pass Network Protocol & Packet Trace Highlighter
+  // Single-Pass Cisco IOS CLI Syntax Highlighter
   var NET_KW = new Set([
-    "SEND", "RECV", "DROP", "FORWARD", "FLOOD", "BROADCAST", "MATCH", "ROUTE",
-    "IF", "ELSE", "WHILE", "RETURN", "SYN", "ACK", "FIN", "RST", "HTTP", "GET",
-    "POST", "TLS", "QUIC", "DNS", "ARP", "ICMP", "OSPF", "RIP", "NAT", "CIDR",
-    "LISTEN", "ESTABLISHED", "SYN_SENT", "SYN_RCVD", "FIN_WAIT_1", "FIN_WAIT_2",
-    "TIME_WAIT", "CLOSE_WAIT", "LAST_ACK", "CLOSED", "VERIFY", "REJECT", "2MSL"
+    "enable", "configure", "terminal", "hostname", "exit", "end",
+    "interface", "ip", "address", "no", "shutdown", "route", "routing",
+    "vlan", "name", "switchport", "mode", "access", "trunk", "allowed",
+    "encapsulation", "dot1Q", "spanning-tree", "priority", "channel-group",
+    "router", "ospf", "rip", "version", "auto-summary", "network", "area",
+    "dhcp", "pool", "excluded-address", "default-router", "dns-server",
+    "nat", "inside", "outside", "source", "list", "overload",
+    "access-list", "access-group", "permit", "deny", "tcp", "udp", "icmp",
+    "host", "any", "eq", "in", "out",
+    "domain-name", "crypto", "key", "generate", "rsa", "username", "secret",
+    "line", "vty", "transport", "input", "ssh", "login", "local",
+    "show", "brief", "ping", "ipconfig", "translations", "etherchannel", "summary",
+    "spanning-tree", "active", "description", "copy", "running-config", "startup-config"
   ]);
   var NET_TY = new Set([
-    "Client", "Server", "Router", "Switch", "Resolver", "RootDNS", "TLD", "AuthDNS",
-    "CA", "Attacker", "cwnd", "ssthresh", "rwnd", "seq", "ack", "TTL", "MAC",
-    "IP", "Port", "Frame", "Packet", "Segment", "Cert", "SessionKey", "RTT"
+    "Router", "Switch", "PC0", "PC1", "PC2", "PC3", "Server0", "ISP",
+    "FastEthernet", "GigabitEthernet", "Fa0/1", "Fa0/2", "Fa0/3", "Fa0/4",
+    "Gi0/0", "Gi0/1", "Gi0/2", "Po1", "VLAN10", "VLAN20"
   ]);
-  var NET_RE = /(\/\/\s*TODO:.*$|#\s*TODO:.*$)|(\/\/.*$|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(\d+(?:\.\d+){3}(?:\/\d+)?|\d+)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b(?=\s*\()|\b([A-Za-z_][A-Za-z0-9_]*)\b/gm;
+  var NET_RE = /(!\s*TODO:.*$|\/\/\s*TODO:.*$)|(!.*$|\/\/.*$)|("(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+){3}(?:\/\d+)?|\d+)\b|\b([A-Za-z0-9_-]+(?:\([a-z-]+\))?[>#])|\b([A-Za-z][A-Za-z0-9_-]*)\b/gm;
 
   DSL.Syntax = {
     highlightLine: function (line) {
@@ -267,7 +275,7 @@
     this.mount = opts.mount;
     this.renderCanvas = opts.renderCanvas;
     this.steps = []; this.idx = 0; this.playing = false; this.speed = 1; this.timer = null;
-    this.skeletonMode = false; this.camEnabled = true; this.disableAutoZoom = false;
+    this.skeletonMode = false; this.camEnabled = false; this.disableAutoZoom = false;
     this.camState = { tx: 0, ty: 0, scale: 1 };
     if (DSL.activePlayer && DSL.activePlayer !== this) DSL.activePlayer.destroy();
     DSL.activePlayer = this;
@@ -292,9 +300,9 @@
           "</div>" +
         "</div>" +
         '<div class="cpp-card">' +
-          '<div class="cpp-card-top"><div><span class="cpp-source-tag">' + esc(sl.badgeType || "协议状态机 · RFC") + '</span><span class="cpp-fn-name">' + esc(sl.funcName || sl.title) + '</span></div>' +
-          '<div class="cpp-actions">' + (hasSkeleton ? '<button type="button" class="cpp-mini-btn" id="wb-skel-btn">练习骨架</button>' : "") + '<button type="button" class="cpp-mini-btn" id="wb-copy-btn">复制协议</button></div></div>' +
-          '<div class="cpp-file-bar"><span>' + esc(sl.fileName || "trace.rfc") + '</span><span id="wb-mode-hint">' + (hasSkeleton ? "完整协议交互轨" : "RFC 协议流") + "</span></div>" +
+          '<div class="cpp-card-top"><div><span class="cpp-source-tag">' + esc(sl.badgeType || "Cisco IOS CLI · Packet Tracer") + '</span><span class="cpp-fn-name">' + esc(sl.funcName || sl.title) + '</span></div>' +
+          '<div class="cpp-actions">' + (hasSkeleton ? '<button type="button" class="cpp-mini-btn" id="wb-skel-btn">练习骨架</button>' : "") + '<button type="button" class="cpp-mini-btn" id="wb-copy-btn">复制命令</button></div></div>' +
+          '<div class="cpp-file-bar"><span>' + esc(sl.fileName || "ios_config.cli") + '</span><span id="wb-mode-hint">' + (hasSkeleton ? "Cisco Packet Tracer CLI" : "IOS 命令轨") + "</span></div>" +
           '<div class="cpp-code-scroll" id="wb-code"></div>' +
         "</div>" +
       "</div>" +
